@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#f4641e">
+<meta name="theme-color" content="#f5c518">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./favicon-64.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>try{if(!localStorage.getItem('bf_auth'))location.replace('./index.html');}catch(e){}</script>
+<script>try{if(localStorage.getItem('bf_unlocked_athletic')!=='1')location.replace('./index.html');}catch(e){}</script>
 <title>Belief Fitness — 12 Week Athletic Power</title>
 <style>
   :root{
     --bg:#08090b; --card:#141519; --card2:#1a1c21; --line:#26282e; --line2:#31343b;
     --txt:#f3f4f6; --mut:#8b8f98; --mut2:#6b6f78;
-    --orange:#f4641e; --orange-b:#ff7a3c; --orange-dim:#3a1e10;
+    --orange:#f5c518; --orange-b:#ffd93d; --orange-dim:#3a2e08;
     --green:#43d17a; --yellow:#f5c518;
     --radius:18px;
   }
@@ -28,8 +28,8 @@
 
   /* HERO */
   .hero{position:relative;text-align:center;padding:40px 0 20px;overflow:hidden}
-  .hero-portrait{position:absolute;right:-30px;bottom:-20px;width:290px;height:auto;
-    opacity:.9;pointer-events:none;z-index:1;filter:saturate(.97) contrast(1.02)}
+  .hero-banner{display:block;width:100%;height:auto;border-radius:18px;
+    margin-bottom:22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
   .brand-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(244,100,30,.08);
     border:1px solid rgba(244,100,30,.32);color:var(--orange-b);font-size:12px;font-weight:700;
     letter-spacing:2.5px;padding:8px 16px;border-radius:999px;text-transform:uppercase;position:relative;z-index:2}
@@ -186,7 +186,6 @@
     .phase-cards{grid-template-columns:1fr}
     .weekgrid{grid-template-columns:repeat(6,1fr)}
     .vidgrid{grid-template-columns:repeat(2,1fr)}
-    .hero-portrait{width:180px;opacity:.28;right:-24px}
     .day-title{font-size:23px}
     .exb-time{display:none}
   }
@@ -198,9 +197,8 @@
 <div class="wrap">
 
   <header class="hero">
-    <img class="hero-portrait" src="./coach.jpeg" alt="Ash Bhat">
+    <img class="hero-banner" src="./Resources/Poster/athletic.png" alt="12 Week Athletic Power System — Ash Bhat">
     <div class="brand-pill"><span class="dot"></span>Belief Fitness — Ash Bhat</div>
-    <h1 class="title">12 Week <span class="o">Athletic</span><br><span class="o">Power</span> System</h1>
     <p class="subtitle">Acceleration · deceleration · eccentric · concentric · reactive power. Built to make you faster, more explosive, and harder to injure — for tennis, squash, cricket, soccer and every court &amp; field sport.</p>
     <div class="feature-row">
       <span class="feature">📅 5 Days / Week</span>

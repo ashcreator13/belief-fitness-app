@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./favicon-64.png">
+<title>Belief Fitness — Admin</title>
+<style>
+  :root{--bg:#08090b;--card:#141519;--card2:#1a1c21;--line:#26282e;--line2:#31343b;
+    --txt:#f3f4f6;--mut:#8b8f98;--mut2:#6b6f78;--orange:#f5c518;--orange-b:#ffd93d;--orange-dim:#3a2e08;
+    --green:#43d17a;--red:#ef5a3c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI','Helvetica Neue',system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.5;padding:0 18px 60px;min-height:100vh}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:24px;font-weight:800;margin:28px 0 4px}
+  .sub{color:var(--mut);font-size:13.5px;margin-bottom:24px}
+
+  /* login */
+  #login{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #login h1{margin-bottom:6px}
+  .field{width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px}
+  .field input,.field select{width:100%;background:var(--card);border:1px solid var(--line2);color:var(--txt);
+    border-radius:12px;padding:13px 15px;font-size:15px;outline:none;font-family:inherit}
+  .field input:focus,.field select:focus{border-color:var(--orange)}
+  .field button{width:100%;background:var(--orange);color:#fff;border:none;border-radius:12px;
+    padding:13px;font-size:14.5px;font-weight:800;cursor:pointer}
+  .err{color:#fb8199;font-size:13px;min-height:18px}
+
+  /* dashboard */
+  #dash{display:none}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding-top:24px}
+  .logout{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:10px;
+    padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+  .panel h2{font-size:16px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr}}
+  .grid2 .full{grid-column:1/-1}
+  .lbl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut2);margin-bottom:5px;display:block}
+  .grid2 input,.grid2 select{width:100%;background:var(--card2);border:1px solid var(--line2);color:var(--txt);
+    border-radius:10px;padding:10px 11px;font-size:14px;outline:none;font-family:inherit}
+  .grid2 input:focus,.grid2 select:focus{border-color:var(--orange)}
+  .save-btn{margin-top:14px;background:var(--orange);color:#fff;border:none;border-radius:10px;
+    padding:11px 18px;font-size:13.5px;font-weight:800;cursor:pointer}
+  .cancel-btn{margin-top:14px;margin-left:8px;background:transparent;color:var(--mut);border:1px solid var(--line2);
+    border-radius:10px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer}
+
+  .clist{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .crow{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .crow-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .crow-name{font-weight:800;font-size:14.5px}
+  .crow-email{color:var(--mut);font-size:12.5px;margin-top:1px}
+  .crow-tag{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--orange-b);
+    background:var(--orange-dim);padding:4px 9px;border-radius:7px}
+  .crow-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .mini-btn{background:var(--card);border:1px solid var(--line2);color:var(--mut);border-radius:8px;
+    padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}
+  .mini-btn:hover{color:#fff}
+  .mini-btn.danger:hover{color:var(--red);border-color:var(--red)}
+  .link-box{margin-top:8px;background:var(--card);border:1px dashed var(--line2);border-radius:8px;
+    padding:8px 10px;font-size:11.5px;color:var(--mut);word-break:break-all}
+  .empty{color:var(--mut2);font-size:13px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="login">
+    <h1>Belief Fitness — Admin</h1>
+    <p class="sub">Sign in to manage clients and program access.</p>
+    <div class="field">
+      <input id="email" type="email" placeholder="Email" autocomplete="username">
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="loginBtn">Log in</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+  </section>
+
+  <section id="dash">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0">Clients</h1>
+        <p class="sub" style="margin:2px 0 0">Onboard a client, assign a program, share their link.</p>
+      </div>
+      <button class="logout" id="logoutBtn">Log out</button>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">Add Client</h2>
+      <input type="hidden" id="editId">
+      <div class="grid2">
+        <div><span class="lbl">Email</span><input id="fEmail" type="email" placeholder="client@email.com"></div>
+        <div><span class="lbl">Name</span><input id="fName" type="text" placeholder="Client name"></div>
+        <div><span class="lbl">Program</span>
+          <select id="fProgram">
+            <option value="recomp">Body Recomposition</option>
+            <option value="athletic">Athletic Power System</option>
+          </select>
+        </div>
+        <div><span class="lbl">Sex</span>
+          <select id="fSex"><option value="m">Male</option><option value="f">Female</option></select>
+        </div>
+        <div><span class="lbl">Age</span><input id="fAge" type="number" min="14" max="90" placeholder="30"></div>
+        <div><span class="lbl">Height (cm)</span><input id="fHeight" type="number" min="120" max="230" placeholder="178"></div>
+        <div><span class="lbl">Weight (kg)</span><input id="fWeight" type="number" min="35" max="220" placeholder="80"></div>
+        <div><span class="lbl">Activity</span>
+          <select id="fActivity">
+            <option value="1.2">Sedentary</option>
+            <option value="1.375">Light (1–3x/wk)</option>
+            <option value="1.55" selected>Moderate (4–5x/wk)</option>
+            <option value="1.725">Very active (6–7x/wk)</option>
+          </select>
+        </div>
+        <div><span class="lbl">Goal</span>
+          <select id="fGoal">
+            <option value="cut">Cut</option>
+            <option value="recomp" selected>Recomp</option>
+            <option value="bulk">Lean Bulk</option>
+          </select>
+        </div>
+      </div>
+      <button class="save-btn" id="saveBtn">Add Client</button>
+      <button class="cancel-btn" id="cancelBtn" style="display:none">Cancel edit</button>
+      <div class="err" id="formErr"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Roster</h2>
+      <div class="clist" id="clist"><div class="empty">Loading…</div></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const PROGRAM_LABEL = { recomp:"Body Recomposition", athletic:"Athletic Power System" };
+const loginEl=document.getElementById('login'), dashEl=document.getElementById('dash');
+
+async function checkSession(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session){ showDash(); } else { showLogin(); }
+}
+
+function showLogin(){ loginEl.style.display='flex'; dashEl.style.display='none'; }
+function showDash(){ loginEl.style.display='none'; dashEl.style.display='block'; loadClients(); }
+
+document.getElementById('loginBtn').addEventListener('click', async ()=>{
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  const errEl=document.getElementById('loginErr');
+  errEl.textContent='';
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if(error){ errEl.textContent=error.message; return; }
+  showDash();
+});
+document.getElementById('logoutBtn').addEventListener('click', async ()=>{
+  await sb.auth.signOut(); showLogin();
+});
+
+function resetForm(){
+  document.getElementById('editId').value='';
+  document.getElementById('fEmail').value='';
+  document.getElementById('fName').value='';
+  document.getElementById('fProgram').value='recomp';
+  document.getElementById('fSex').value='m';
+  document.getElementById('fAge').value='';
+  document.getElementById('fHeight').value='';
+  document.getElementById('fWeight').value='';
+  document.getElementById('fActivity').value='1.55';
+  document.getElementById('fGoal').value='recomp';
+  document.getElementById('formTitle').textContent='Add Client';
+  document.getElementById('saveBtn').textContent='Add Client';
+  document.getElementById('cancelBtn').style.display='none';
+  document.getElementById('formErr').textContent='';
+}
+
+document.getElementById('cancelBtn').addEventListener('click', resetForm);
+
+document.getElementById('saveBtn').addEventListener('click', async ()=>{
+  const errEl=document.getElementById('formErr'); errEl.textContent='';
+  const id=document.getElementById('editId').value;
+  const row = {
+    email: document.getElementById('fEmail').value.trim(),
+    name: document.getElementById('fName').value.trim() || null,
+    program_id: document.getElementById('fProgram').value,
+    sex: document.getElementById('fSex').value,
+    age: +document.getElementById('fAge').value || null,
+    height_cm: +document.getElementById('fHeight').value || null,
+    weight_kg: +document.getElementById('fWeight').value || null,
+    activity: +document.getElementById('fActivity').value,
+    goal: document.getElementById('fGoal').value
+  };
+  if(!row.email){ errEl.textContent='Email is required.'; return; }
+
+  const query = id ? sb.from('clients').update(row).eq('id', id) : sb.from('clients').insert(row);
+  const { error } = await query;
+  if(error){ errEl.textContent=error.message; return; }
+  resetForm();
+  loadClients();
+});
+
+function editClient(c){
+  document.getElementById('editId').value=c.id;
+  document.getElementById('fEmail').value=c.email||'';
+  document.getElementById('fName').value=c.name||'';
+  document.getElementById('fProgram').value=c.program_id;
+  document.getElementById('fSex').value=c.sex||'m';
+  document.getElementById('fAge').value=c.age||'';
+  document.getElementById('fHeight').value=c.height_cm||'';
+  document.getElementById('fWeight').value=c.weight_kg||'';
+  document.getElementById('fActivity').value=c.activity||'1.55';
+  document.getElementById('fGoal').value=c.goal||'recomp';
+  document.getElementById('formTitle').textContent='Edit Client';
+  document.getElementById('saveBtn').textContent='Save Changes';
+  document.getElementById('cancelBtn').style.display='inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function deleteClient(id){
+  if(!confirm('Remove this client? Their share link will stop working.')) return;
+  await sb.from('clients').delete().eq('id', id);
+  loadClients();
+}
+
+function shareLink(token){
+  return location.origin + location.pathname.replace(/admin\.html$/,'') + 'client.html?c=' + token;
+}
+
+async function loadClients(){
+  const listEl=document.getElementById('clist');
+  const { data, error } = await sb.from('clients').select('*').order('created_at', { ascending:false });
+  if(error){ listEl.innerHTML=`<div class="empty">${error.message}</div>`; return; }
+  if(!data.length){ listEl.innerHTML='<div class="empty">No clients yet — add one above.</div>'; return; }
+  listEl.innerHTML='';
+  data.forEach(c=>{
+    const link = shareLink(c.token);
+    const row=document.createElement('div');
+    row.className='crow';
+    row.innerHTML=`
+      <div class="crow-head">
+        <div>
+          <div class="crow-name">${c.name || c.email}</div>
+          <div class="crow-email">${c.email}</div>
+        </div>
+        <span class="crow-tag">${PROGRAM_LABEL[c.program_id]||c.program_id}</span>
+      </div>
+      <div class="link-box">${link}</div>
+      <div class="crow-actions">
+        <button class="mini-btn" data-act="copy">Copy link</button>
+        <button class="mini-btn" data-act="edit">Edit</button>
+        <button class="mini-btn danger" data-act="delete">Delete</button>
+      </div>`;
+    row.querySelector('[data-act="copy"]').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText(link); }catch(e){}
+    });
+    row.querySelector('[data-act="edit"]').addEventListener('click', ()=>editClient(c));
+    row.querySelector('[data-act="delete"]').addEventListener('click', ()=>deleteClient(c.id));
+    listEl.appendChild(row);
+  });
+}
+
+checkSession();
+</script>
+</body>
+</html>

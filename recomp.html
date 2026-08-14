@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#f4641e">
+<meta name="theme-color" content="#f5c518">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./favicon-64.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>try{if(!localStorage.getItem('bf_auth'))location.replace('./index.html');}catch(e){}</script>
+<script>try{if(localStorage.getItem('bf_unlocked_recomp')!=='1')location.replace('./index.html');}catch(e){}</script>
 <title>Belief Fitness — 12 Week Body Recomposition</title>
 <style>
   :root{
     --bg:#08090b; --bg2:#0d0e11; --card:#141519; --card2:#1a1c21;
     --line:#26282e; --line2:#31343b;
     --txt:#f3f4f6; --mut:#8b8f98; --mut2:#6b6f78;
-    --orange:#f4641e; --orange-b:#ff7a3c; --orange-dim:#3a1e10;
+    --orange:#f5c518; --orange-b:#ffd93d; --orange-dim:#3a2e08;
     --green:#43d17a; --yellow:#f5c518; --red:#ef5a3c;
     --radius:18px;
   }
@@ -32,10 +32,9 @@
 
   /* ---------- HERO ---------- */
   .hero{position:relative;text-align:center;padding:40px 0 20px;overflow:hidden}
-  .hero-portrait{
-    position:absolute;right:-30px;bottom:-20px;width:290px;height:auto;
-    opacity:.9;pointer-events:none;z-index:1;
-    filter:saturate(.97) contrast(1.02);
+  .hero-banner{
+    display:block;width:100%;height:auto;border-radius:18px;
+    margin-bottom:22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
   }
   .brand-pill{
     display:inline-flex;align-items:center;gap:9px;
@@ -101,6 +100,16 @@
   .phase-label b{color:var(--txt)}
 
   /* ---------- NUTRITION STRIP ---------- */
+  .nutri-inputs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .nfield{flex:1;min-width:100px;display:flex;flex-direction:column;gap:5px}
+  .nfield label{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut2)}
+  .nfield input,.nfield select{background:var(--card);border:1px solid var(--line2);color:var(--txt);
+    border-radius:10px;padding:10px 11px;font-size:14px;outline:none;font-family:inherit}
+  .nfield input:focus,.nfield select:focus{border-color:var(--orange)}
+  .ngoal{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .ngoal button{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);color:var(--mut);
+    border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ngoal button.on{background:var(--orange-dim);border-color:var(--orange);color:var(--orange-b)}
   .nutri{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
   .nchip{flex:1;min-width:150px;background:linear-gradient(180deg,var(--card),#101115);
     border:1px solid var(--line);border-left:3px solid var(--orange);
@@ -190,7 +199,6 @@
   @media(max-width:720px){
     .phase-cards{grid-template-columns:1fr}
     .weekgrid{grid-template-columns:repeat(6,1fr)}
-    .hero-portrait{width:190px;opacity:.32;right:-30px}
     .day-title{font-size:24px}
     .exb-time{display:none}
   }
@@ -203,9 +211,8 @@
 
   <!-- HERO -->
   <header class="hero">
-    <img class="hero-portrait" src="./coach.jpeg" alt="Ash Bhat">
+    <img class="hero-banner" src="./Resources/Poster/recomp.png" alt="12 Week Body Recomposition — Ash Bhat">
     <div class="brand-pill"><span class="dot"></span>Belief Fitness — Ash Bhat</div>
-    <h1 class="title">12 Week <span class="o">Body</span><br><span class="o">Recomposition</span></h1>
     <p class="subtitle">Build muscle. Burn fat. Structured Progressive overload and long-term gains.</p>
     <div class="feature-row">
       <span class="feature"><span class="ic">📅</span> 5 Days / Week</span>
@@ -230,11 +237,35 @@
 
   <!-- NUTRITION -->
   <section class="block">
-    <div class="eyebrow"><span>Daily Nutrition Target</span><span class="r">Recomp @ maintenance</span></div>
+    <div id="nEditor">
+      <div class="eyebrow"><span>Your Numbers</span><span class="r">Used to calculate your targets</span></div>
+      <div class="nutri-inputs">
+        <div class="nfield"><label for="nAge">Age</label><input id="nAge" type="number" inputmode="numeric" placeholder="30" min="14" max="90"></div>
+        <div class="nfield"><label for="nHeight">Height (cm)</label><input id="nHeight" type="number" inputmode="numeric" placeholder="178" min="120" max="230"></div>
+        <div class="nfield"><label for="nWeight">Weight (kg)</label><input id="nWeight" type="number" inputmode="numeric" placeholder="80" min="35" max="220"></div>
+        <div class="nfield"><label for="nSex">Sex</label><select id="nSex">
+          <option value="m">Male</option><option value="f">Female</option>
+        </select></div>
+        <div class="nfield"><label for="nActivity">Activity</label><select id="nActivity">
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Light (1–3x/wk)</option>
+          <option value="1.55" selected>Moderate (4–5x/wk)</option>
+          <option value="1.725">Very active (6–7x/wk)</option>
+        </select></div>
+      </div>
+      <div class="ngoal" id="nGoal">
+        <button data-goal="cut">Cut</button>
+        <button data-goal="recomp" class="on">Recomp</button>
+        <button data-goal="bulk">Lean Bulk</button>
+      </div>
+    </div>
+    <div class="err" id="nLockedNote" style="display:none;color:var(--mut);font-size:12.5px;margin-top:4px">Set by your coach.</div>
+
+    <div class="eyebrow" style="margin-top:24px"><span>Daily Nutrition Target</span><span class="r" id="nGoalLabel">Recomp @ maintenance</span></div>
     <div class="nutri">
-      <div class="nchip"><div class="v">2,300 <span class="o">kcal</span></div><div class="k">Maintenance / day</div></div>
-      <div class="nchip"><div class="v">140 <span class="o">g</span></div><div class="k">Protein / day</div></div>
-      <div class="nchip"><div class="v">2,450 / 2,100</div><div class="k">Training / rest day kcal</div></div>
+      <div class="nchip"><div class="v" id="nKcal">— <span class="o">kcal</span></div><div class="k">Maintenance / day</div></div>
+      <div class="nchip"><div class="v" id="nProtein">— <span class="o">g</span></div><div class="k">Protein / day</div></div>
+      <div class="nchip"><div class="v" id="nSplit">— / —</div><div class="k">Training / rest day kcal</div></div>
     </div>
   </section>
 
@@ -269,6 +300,8 @@
 
 </div>
 
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
 const AVATAR = "./coach.jpeg";
 
@@ -479,6 +512,93 @@ function renderDay(){
 }
 
 renderWeeks(); renderTabs(); renderDay();
+
+/* ------- dynamic nutrition targets ------- */
+const GOALS = {
+  cut:    {label:'Cut', offset:-400, protein:2.2},
+  recomp: {label:'Recomp @ maintenance', offset:0, protein:2.0},
+  bulk:   {label:'Lean Bulk', offset:250, protein:1.8}
+};
+const nutriEls = {
+  age:document.getElementById('nAge'), height:document.getElementById('nHeight'),
+  weight:document.getElementById('nWeight'), sex:document.getElementById('nSex'),
+  activity:document.getElementById('nActivity'), goalRow:document.getElementById('nGoal'),
+  kcal:document.getElementById('nKcal'), protein:document.getElementById('nProtein'),
+  split:document.getElementById('nSplit'), goalLabel:document.getElementById('nGoalLabel')
+};
+let nutriState = { age:'', height:'', weight:'', sex:'m', activity:'1.55', goal:'recomp' };
+try{ const saved=JSON.parse(localStorage.getItem('bf_nutri')||'null'); if(saved) nutriState={...nutriState,...saved}; }catch(e){}
+
+function saveNutri(){ try{ localStorage.setItem('bf_nutri', JSON.stringify(nutriState)); }catch(e){} }
+
+function calcNutrition(){
+  const age=+nutriState.age, height=+nutriState.height, weight=+nutriState.weight;
+  const goal=GOALS[nutriState.goal];
+  nutriEls.goalLabel.textContent = goal.label + (goal.offset ? ` · ${goal.offset>0?'+':''}${goal.offset} kcal` : '');
+  if(!age||!height||!weight){
+    nutriEls.kcal.innerHTML='— <span class="o">kcal</span>';
+    nutriEls.protein.innerHTML='— <span class="o">g</span>';
+    nutriEls.split.textContent='— / —';
+    return;
+  }
+  const bmr = nutriState.sex==='f' ? (10*weight+6.25*height-5*age-161) : (10*weight+6.25*height-5*age+5);
+  const tdee = bmr * (+nutriState.activity);
+  const target = Math.round((tdee + goal.offset)/10)*10;
+  const protein = Math.round(weight * goal.protein / 5)*5;
+  const training = target + 150, rest = target - 150;
+  nutriEls.kcal.innerHTML = `${target.toLocaleString()} <span class="o">kcal</span>`;
+  nutriEls.protein.innerHTML = `${protein} <span class="o">g</span>`;
+  nutriEls.split.textContent = `${training.toLocaleString()} / ${rest.toLocaleString()}`;
+}
+
+function initNutri(){
+  if(nutriState.locked){
+    document.getElementById('nEditor').style.display='none';
+    document.getElementById('nLockedNote').style.display='block';
+    calcNutrition();
+    return;
+  }
+
+  nutriEls.age.value=nutriState.age; nutriEls.height.value=nutriState.height;
+  nutriEls.weight.value=nutriState.weight; nutriEls.sex.value=nutriState.sex;
+  nutriEls.activity.value=nutriState.activity;
+  [...nutriEls.goalRow.children].forEach(b=>b.classList.toggle('on', b.dataset.goal===nutriState.goal));
+
+  ['age','height','weight'].forEach(k=>{
+    nutriEls[k].addEventListener('input', ()=>{ nutriState[k]=nutriEls[k].value; saveNutri(); calcNutrition(); });
+  });
+  nutriEls.sex.addEventListener('change', ()=>{ nutriState.sex=nutriEls.sex.value; saveNutri(); calcNutrition(); });
+  nutriEls.activity.addEventListener('change', ()=>{ nutriState.activity=nutriEls.activity.value; saveNutri(); calcNutrition(); });
+  nutriEls.goalRow.addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    nutriState.goal=b.dataset.goal;
+    [...nutriEls.goalRow.children].forEach(x=>x.classList.toggle('on', x===b));
+    saveNutri(); calcNutrition();
+  });
+  calcNutrition();
+}
+initNutri();
+
+/* if this device was opened via a client share link, pull fresh numbers
+   from Supabase on every load so admin edits show up without resending
+   the link */
+async function refreshFromServer(){
+  let token; try{ token=localStorage.getItem('bf_client_token'); }catch(e){}
+  if(!token || typeof window.supabase==='undefined') return;
+  try{
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await sb.rpc('get_client_by_token', { p_token: token });
+    const row = Array.isArray(data) ? data[0] : data;
+    if(error || !row) return;
+    nutriState = {
+      age:row.age, height:row.height_cm, weight:row.weight_kg,
+      sex:row.sex, activity:String(row.activity), goal:row.goal, locked:true
+    };
+    saveNutri();
+    calcNutrition();
+  }catch(e){}
+}
+refreshFromServer();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>

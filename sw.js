@@ -1,11 +1,12 @@
 /* Belief Fitness — service worker.
    TO PUSH AN UPDATE TO CLIENTS: bump the version (v2 -> v3 -> ...).
    Old caches clear automatically and everyone gets the new files. */
-const CACHE = 'belief-fitness-v2';
+const CACHE = 'belief-fitness-v9';
 
 const ASSETS = [
   './','./index.html','./recomp.html','./athletic.html','./programs.json',
-  './manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'
+  './manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png',
+  './Resources/Poster/recomp.png','./Resources/Poster/athletic.png'
 ];
 
 self.addEventListener('install', (e) => {
