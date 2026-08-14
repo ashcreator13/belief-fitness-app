@@ -1,7 +1,7 @@
 /* Belief Fitness — service worker.
    TO PUSH AN UPDATE TO CLIENTS: bump the version (v2 -> v3 -> ...).
    Old caches clear automatically and everyone gets the new files. */
-const CACHE = 'belief-fitness-v9';
+const CACHE = 'belief-fitness-v10';
 
 const ASSETS = [
   './','./index.html','./recomp.html','./athletic.html','./programs.json',
