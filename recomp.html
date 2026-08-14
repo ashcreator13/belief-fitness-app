@@ -206,12 +206,11 @@
     <img class="hero-portrait" src="./coach.jpeg" alt="Ash Bhat">
     <div class="brand-pill"><span class="dot"></span>Belief Fitness — Ash Bhat</div>
     <h1 class="title">12 Week <span class="o">Body</span><br><span class="o">Recomposition</span></h1>
-    <p class="subtitle">Build muscle. Burn fat. Progressive overload every week. Zero trap activation — designed for shoulder health and long-term gains.</p>
+    <p class="subtitle">Build muscle. Burn fat. Structured Progressive overload and long-term gains.</p>
     <div class="feature-row">
       <span class="feature"><span class="ic">📅</span> 5 Days / Week</span>
       <span class="feature"><span class="ic">🔥</span> 3 Phases</span>
       <span class="feature"><span class="ic">💪</span> Push · Pull · Legs · Upper · Lower</span>
-      <span class="feature"><span class="ic">⚡</span> Trap-Free Design</span>
     </div>
   </header>
 
@@ -303,7 +302,7 @@ function weekNote(w){
               : `Strength block. Load goes up, reps come down. Long rests, maximal intent on the compounds.`;
 }
 
-/* ------- exercise library (trap-free, shoulder-friendly) ------- */
+/* ------- exercise library ------- */
 const DAYS = {
   Push: { tag:'Monday · Day 1 of 5', title:'Push Day', sub:'Chest · Side Delts · Triceps',
     blocks:[
@@ -315,7 +314,7 @@ const DAYS = {
         {n:'Machine Flat Chest Press', cue:'Controlled 2s negative', kind:'c'} ]},
       {name:'Chest — Isolation', ic:'🎯', time:'8 min', desc:'Stretch-focused fly', ex:[
         {n:'Machine Chest Fly (Pec Deck)', cue:'Squeeze 1s, slow return', kind:'i'} ]},
-      {name:'Side Delts', ic:'🔺', time:'8 min', desc:'Cap the shoulders — no trap involvement', ex:[
+      {name:'Side Delts', ic:'🔺', time:'8 min', desc:'Cap the shoulders', ex:[
         {n:'Cable Lateral Raise', cue:'Lead with the elbow, no swing', kind:'i'},
         {n:'Machine Lateral Raise', cue:'Drop set on final set', kind:'i'} ]},
       {name:'Triceps', ic:'💪', time:'8 min', desc:'Long-head bias first', ex:[
@@ -332,7 +331,7 @@ const DAYS = {
         {n:'Chest-Supported Row', cue:'No lower-back involvement — pure back', kind:'c'} ]},
       {name:'Back — Width', ic:'🎯', time:'8 min', desc:'Lat isolation', ex:[
         {n:'Straight-Arm Pulldown', cue:'Feel the lat, not the triceps', kind:'i'} ]},
-      {name:'Rear Delts', ic:'🔺', time:'8 min', desc:'Shoulder health + aesthetics', ex:[
+      {name:'Rear Delts', ic:'🔺', time:'8 min', desc:'Posture + aesthetics', ex:[
         {n:'Reverse Pec Deck', cue:'Squeeze rear delts, pause 1s', kind:'i'},
         {n:'Cable Face Pull', cue:'High elbows, external rotate', kind:'i'} ]},
       {name:'Biceps', ic:'💪', time:'8 min', desc:'Stretch & peak', ex:[
@@ -357,7 +356,7 @@ const DAYS = {
     ]},
   Upper:{ tag:'Friday · Day 4 of 5', title:'Upper Day', sub:'Chest · Back · Delts · Arms',
     blocks:[
-      {name:'Activation', ic:'⚡', act:true, time:'5 min', desc:'Shoulder-health primer', ex:[
+      {name:'Activation', ic:'⚡', act:true, time:'5 min', desc:'Warm-up primer', ex:[
         {n:'Band Pull-Apart', cue:'2×15 — set the scapula', fixed:'2×15'},
         {n:'Cable External Rotation', cue:'2×12 each — rotator cuff', fixed:'2×12'} ]},
       {name:'Chest', ic:'🏋️', time:'12 min', desc:'Hypertrophy focus', ex:[
@@ -365,7 +364,7 @@ const DAYS = {
       {name:'Back', ic:'🎯', time:'16 min', desc:'Row + width', ex:[
         {n:'Chest-Supported Row', cue:'Drive elbows back', kind:'c'},
         {n:'Lat Pulldown', cue:'Wide grip, full stretch', kind:'i'} ]},
-      {name:'Delts', ic:'🔺', time:'12 min', desc:'Neutral-grip press — trap-free', ex:[
+      {name:'Delts', ic:'🔺', time:'12 min', desc:'Neutral-grip press', ex:[
         {n:'Machine Shoulder Press (neutral)', cue:'Stop just short of lockout', kind:'c'},
         {n:'Cable Lateral Raise', cue:'Constant tension', kind:'i'} ]},
       {name:'Arms', ic:'💪', time:'10 min', desc:'Superset biceps/triceps', ex:[
